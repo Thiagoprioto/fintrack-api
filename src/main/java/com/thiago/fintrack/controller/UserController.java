@@ -10,12 +10,20 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
 @RestController
 @RequestMapping("/user")
 @RequiredArgsConstructor
 public class UserController {
 
     private final UserService userService;
+
+
+    @GetMapping("/get")
+    public ResponseEntity<UserResponse> getUserById(@RequestParam Long userId) {
+        UserResponse user = userService.getUserById(userId);
+        return ResponseEntity.ok(user);
+    }
 
     @PostMapping("/create")
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request){

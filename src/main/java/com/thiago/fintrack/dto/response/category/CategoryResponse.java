@@ -1,4 +1,4 @@
-package com.thiago.fintrack.dto.response;
+package com.thiago.fintrack.dto.response.category;
 
 
 

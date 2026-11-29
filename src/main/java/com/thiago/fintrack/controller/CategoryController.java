@@ -1,7 +1,7 @@
 package com.thiago.fintrack.controller;
 
-import com.thiago.fintrack.dto.request.CategoryRequest;
-import com.thiago.fintrack.dto.response.CategoryResponse;
+import com.thiago.fintrack.dto.request.category.CategoryRequest;
+import com.thiago.fintrack.dto.response.category.CategoryResponse;
 import com.thiago.fintrack.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

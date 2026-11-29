@@ -1,4 +1,4 @@
-package com.thiago.fintrack.dto.request;
+package com.thiago.fintrack.dto.request.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

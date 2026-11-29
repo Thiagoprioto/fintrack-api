@@ -1,8 +1,8 @@
 package com.thiago.fintrack.controller;
 
-import com.thiago.fintrack.dto.request.UpdateUserRequest;
-import com.thiago.fintrack.dto.request.UserRequest;
-import com.thiago.fintrack.dto.response.UserResponse;
+import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
+import com.thiago.fintrack.dto.request.user.UserRequest;
+import com.thiago.fintrack.dto.response.user.UserResponse;
 import com.thiago.fintrack.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

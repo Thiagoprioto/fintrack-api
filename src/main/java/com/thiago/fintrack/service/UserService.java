@@ -1,8 +1,8 @@
 package com.thiago.fintrack.service;
 
-import com.thiago.fintrack.dto.request.UpdateUserRequest;
-import com.thiago.fintrack.dto.request.UserRequest;
-import com.thiago.fintrack.dto.response.UserResponse;
+import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
+import com.thiago.fintrack.dto.request.user.UserRequest;
+import com.thiago.fintrack.dto.response.user.UserResponse;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.exception.AlreadyExistsException;
 import com.thiago.fintrack.exception.NotFoundException;
@@ -10,8 +10,6 @@ import com.thiago.fintrack.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

@@ -1,4 +1,4 @@
-package com.thiago.fintrack.dto.request;
+package com.thiago.fintrack.dto.request.category;
 
 
 import jakarta.validation.constraints.NotBlank;

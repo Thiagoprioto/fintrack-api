@@ -1,7 +1,7 @@
 package com.thiago.fintrack.service;
 
-import com.thiago.fintrack.dto.request.CategoryRequest;
-import com.thiago.fintrack.dto.response.CategoryResponse;
+import com.thiago.fintrack.dto.request.category.CategoryRequest;
+import com.thiago.fintrack.dto.response.category.CategoryResponse;
 import com.thiago.fintrack.entity.Category;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.exception.AlreadyExistsException;

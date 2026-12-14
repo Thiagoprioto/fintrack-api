@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import java.util.Map;
+
 @ControllerAdvice
 public class GlobalHandlerException extends RuntimeException {
     @ExceptionHandler(NotFoundException.class)
@@ -19,5 +21,12 @@ public class GlobalHandlerException extends RuntimeException {
     private ResponseEntity<ErrorResponse> handlerAlreadyExist(AlreadyExistsException ex) {
         ErrorResponse body = new ErrorResponse(409, ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
+    @ExceptionHandler(InvalidDateException.class)
+    public ResponseEntity<Map<String, String>> handleReservaInvalida(InvalidDateException ex) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("erro", ex.getMessage()));
     }
 }

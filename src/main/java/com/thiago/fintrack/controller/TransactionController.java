@@ -1,6 +1,7 @@
 package com.thiago.fintrack.controller;
 
 import com.thiago.fintrack.dto.request.transaction.TransactionRequest;
+import com.thiago.fintrack.dto.response.transaction.ReportResponse;
 import com.thiago.fintrack.dto.response.transaction.TransactionResponse;
 import com.thiago.fintrack.service.TransactionService;
 import jakarta.validation.Valid;
@@ -33,6 +34,13 @@ public class TransactionController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
         return ResponseEntity.ok(transactionService.findAll(userId, start, end));
+    }
+
+    @GetMapping
+    public ResponseEntity<ReportResponse> report(@RequestParam Long userId,
+                                                 @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+                                                 @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end){
+        return ResponseEntity.ok(transactionService.report(userId, start, end));
     }
 
     @PutMapping("/{id}")

@@ -1,4 +1,4 @@
-package com.thiago.fintrack.service;
+package com.thiago.fintrack.service.category;
 
 import com.thiago.fintrack.dto.request.category.CategoryRequest;
 import com.thiago.fintrack.dto.response.category.CategoryResponse;

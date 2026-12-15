@@ -1,9 +1,9 @@
-package com.thiago.fintrack.controller;
+package com.thiago.fintrack.controller.user;
 
 import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
 import com.thiago.fintrack.dto.request.user.UserRequest;
 import com.thiago.fintrack.dto.response.user.UserResponse;
-import com.thiago.fintrack.service.UserService;
+import com.thiago.fintrack.service.user.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

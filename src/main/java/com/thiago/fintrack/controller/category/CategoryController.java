@@ -1,8 +1,8 @@
-package com.thiago.fintrack.controller;
+package com.thiago.fintrack.controller.category;
 
 import com.thiago.fintrack.dto.request.category.CategoryRequest;
 import com.thiago.fintrack.dto.response.category.CategoryResponse;
-import com.thiago.fintrack.service.CategoryService;
+import com.thiago.fintrack.service.category.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

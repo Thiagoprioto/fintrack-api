@@ -1,4 +1,4 @@
-package com.thiago.fintrack.service;
+package com.thiago.fintrack.service.transaction;
 
 import com.thiago.fintrack.dto.request.transaction.TransactionRequest;
 import com.thiago.fintrack.dto.response.transaction.ReportResponse;
@@ -49,21 +49,6 @@ public class TransactionService {
 
         return transactions.stream().map(this::toResponse).toList();
     }
-
-    @Transactional(readOnly = true)
-    public ReportResponse report(Long userId, LocalDate start, LocalDate end){
-
-        if (start.isAfter(end)){
-            throw new InvalidDateException("A data não pode ser no futuro");
-        }
-
-        BigDecimal income = transactionRepository.sumByType(userId, TransactionType.INCOME, start, end);
-        BigDecimal expense = transactionRepository.sumByType(userId, TransactionType.EXPENSE, start, end);
-        BigDecimal balance = income.subtract(expense);
-
-        return new ReportResponse(income, expense, balance);
-    }
-
     @Transactional
     public TransactionResponse update(Long userId, Long transactionId, TransactionRequest request) {
         Transaction transaction = findTransaction(transactionId, userId);

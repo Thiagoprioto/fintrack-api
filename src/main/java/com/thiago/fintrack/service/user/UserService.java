@@ -1,4 +1,4 @@
-package com.thiago.fintrack.service;
+package com.thiago.fintrack.service.user;
 
 import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
 import com.thiago.fintrack.dto.request.user.UserRequest;

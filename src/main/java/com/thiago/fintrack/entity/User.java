@@ -1,7 +1,6 @@
 package com.thiago.fintrack.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -24,15 +23,4 @@ public class User {
     @Size(max = 100)
     @NotBlank
     private String name;
-
-    @Column(nullable = false, unique = true)
-    @Size(max = 100)
-    @NotBlank
-    @Email
-    private String email;
-
-    @Column(nullable = false)
-    @NotBlank
-    @Size(max = 255)
-    private String password;
 }

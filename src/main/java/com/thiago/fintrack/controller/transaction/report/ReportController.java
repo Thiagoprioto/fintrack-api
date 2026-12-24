@@ -1,6 +1,8 @@
-package com.thiago.fintrack.controller.transaction;
+package com.thiago.fintrack.controller.transaction.report;
 
-import com.thiago.fintrack.dto.response.transaction.ReportResponse;
+import com.thiago.fintrack.dto.response.transaction.report.ReportResponse;
+import com.thiago.fintrack.dto.response.transaction.report.ReportTotalResponse;
+import com.thiago.fintrack.enums.TransactionType;
 import com.thiago.fintrack.security.AuthPrincipal;
 import com.thiago.fintrack.service.transaction.ReportService;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/reports")
@@ -26,5 +29,13 @@ public class ReportController {
                                                  @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
                                                  @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end){
         return ResponseEntity.ok(reportService.report(principal.userId(), start, end));
+    }
+
+    @GetMapping("/total")
+    public ResponseEntity<List<ReportTotalResponse>> reportTotal(@AuthenticationPrincipal AuthPrincipal principal,
+                                                                 @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+                                                                 @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end,
+                                                                 @RequestParam TransactionType type){
+        return ResponseEntity.ok(reportService.reportTotal(principal.userId(), start, end, type));
     }
 }

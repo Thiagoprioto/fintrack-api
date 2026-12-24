@@ -1,13 +1,9 @@
 package com.thiago.fintrack.service.transaction;
-
 import com.thiago.fintrack.dto.request.transaction.TransactionRequest;
-import com.thiago.fintrack.dto.response.transaction.ReportResponse;
 import com.thiago.fintrack.dto.response.transaction.TransactionResponse;
 import com.thiago.fintrack.entity.Category;
 import com.thiago.fintrack.entity.Transaction;
 import com.thiago.fintrack.entity.User;
-import com.thiago.fintrack.enums.TransactionType;
-import com.thiago.fintrack.exception.InvalidDateException;
 import com.thiago.fintrack.exception.NotFoundException;
 import com.thiago.fintrack.repository.CategoryRepository;
 import com.thiago.fintrack.repository.TransactionRepository;
@@ -16,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 

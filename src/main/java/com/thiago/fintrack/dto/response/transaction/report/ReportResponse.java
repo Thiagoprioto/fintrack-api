@@ -1,4 +1,4 @@
-package com.thiago.fintrack.dto.response.transaction;
+package com.thiago.fintrack.dto.response.transaction.report;
 
 import java.math.BigDecimal;
 

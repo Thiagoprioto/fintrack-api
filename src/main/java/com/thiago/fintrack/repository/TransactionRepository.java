@@ -1,5 +1,6 @@
 package com.thiago.fintrack.repository;
 
+import com.thiago.fintrack.dto.response.transaction.report.ReportTotalResponse;
 import com.thiago.fintrack.entity.Transaction;
 import com.thiago.fintrack.enums.TransactionType;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -31,4 +32,18 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
                          @Param("type") TransactionType type,
                          @Param("start") LocalDate start,
                          @Param("end") LocalDate end);
+
+    @Query("""
+        SELECT new com.thiago.fintrack.dto.response.transaction.report.ReportTotalResponse(c.name, SUM(t.amount))
+        FROM Transaction t
+        JOIN t.category c
+        WHERE t.user.id = :userId
+          AND t.type = :type
+          AND t.date BETWEEN :start AND :end
+        GROUP BY c.name
+        """)
+    List<ReportTotalResponse> totalByCategory(@Param("userId") Long userId,
+                                              @Param("type") TransactionType type,
+                                              @Param("start") LocalDate start,
+                                              @Param("end") LocalDate end);
 }

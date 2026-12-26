@@ -17,6 +17,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -41,6 +43,8 @@ class ReportServiceTest {
         assertEquals(new BigDecimal("3000"), response.income());
         assertEquals(new BigDecimal("800"), response.expense());
         assertEquals(new BigDecimal("2200"), response.balance());
+        verify(transactionRepository).sumByType(1L, TransactionType.INCOME, start, end);
+        verify(transactionRepository).sumByType(1L, TransactionType.EXPENSE, start, end);
     }
 
     @Test
@@ -49,6 +53,7 @@ class ReportServiceTest {
         LocalDate end = LocalDate.of(2026, 12, 1);
 
         assertThrows(InvalidDateException.class, () -> reportService.report(1L, start, end));
+        verifyNoInteractions(transactionRepository);
     }
 
     @Test
@@ -64,5 +69,17 @@ class ReportServiceTest {
                 reportService.reportTotal(1L, start, end, TransactionType.EXPENSE);
 
         assertEquals(totals, response);
+        verify(transactionRepository).totalByCategory(1L, TransactionType.EXPENSE, start, end);
+    }
+
+    @Test
+    void reportTotalShouldRejectInvalidDateRange() {
+        LocalDate start = LocalDate.of(2026, 12, 31);
+        LocalDate end = LocalDate.of(2026, 12, 1);
+
+        assertThrows(InvalidDateException.class,
+                () -> reportService.reportTotal(1L, start, end, TransactionType.EXPENSE));
+
+        verifyNoInteractions(transactionRepository);
     }
 }

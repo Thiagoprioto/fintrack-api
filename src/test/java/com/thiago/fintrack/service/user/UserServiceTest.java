@@ -15,6 +15,8 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -45,6 +47,8 @@ class UserServiceTest {
 
         assertEquals("Novo", response.name());
         assertEquals("Novo", user.getName());
+        assertEquals(1L, response.id());
+        verify(userRepository).findById(1L);
     }
 
     @Test
@@ -62,5 +66,22 @@ class UserServiceTest {
         when(userRepository.findById(99L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> userService.getUserById(99L));
+    }
+
+    @Test
+    void updateUserShouldThrowWhenUserDoesNotExist() {
+        when(userRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class,
+                () -> userService.updateUser(99L, new UpdateUserRequest("Novo")));
+    }
+
+    @Test
+    void deleteUserShouldThrowWhenUserDoesNotExist() {
+        when(userRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> userService.deleteUser(99L));
+
+        verify(userRepository, never()).delete(any(User.class));
     }
 }

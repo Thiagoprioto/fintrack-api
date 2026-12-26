@@ -2,6 +2,7 @@ package com.thiago.fintrack.security;
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.thiago.fintrack.config.TokenConfig;
+import com.thiago.fintrack.dto.exception.ErrorResponse;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,16 +13,22 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final TokenConfig tokenConfig;
     private final UserDetailsService userDetailsService;
+    private final ObjectMapper objectMapper;
 
-    public JwtAuthenticationFilter(TokenConfig tokenConfig, UserDetailsService userDetailsService) {
+    public JwtAuthenticationFilter(
+            TokenConfig tokenConfig,
+            UserDetailsService userDetailsService,
+            ObjectMapper objectMapper) {
         this.tokenConfig = tokenConfig;
         this.userDetailsService = userDetailsService;
+        this.objectMapper = objectMapper;
     }
 
     @Override
@@ -59,6 +66,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private void unauthorized(HttpServletResponse response) throws IOException {
         response.setHeader("WWW-Authenticate", "Bearer");
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido ou expirado");
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        objectMapper.writeValue(response.getOutputStream(),
+                new ErrorResponse(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido ou expirado"));
     }
 }

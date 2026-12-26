@@ -4,6 +4,9 @@ import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
 import com.thiago.fintrack.dto.response.user.UserResponse;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.exception.NotFoundException;
+import com.thiago.fintrack.exception.ResourceInUseException;
+import com.thiago.fintrack.repository.CategoryRepository;
+import com.thiago.fintrack.repository.TransactionRepository;
 import com.thiago.fintrack.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,6 +27,10 @@ import static org.mockito.Mockito.when;
 class UserServiceTest {
     @Mock
     private UserRepository userRepository;
+    @Mock
+    private CategoryRepository categoryRepository;
+    @Mock
+    private TransactionRepository transactionRepository;
 
     @InjectMocks
     private UserService userService;
@@ -58,6 +65,8 @@ class UserServiceTest {
 
         userService.deleteUser(1L);
 
+        verify(categoryRepository).existsByUserId(1L);
+        verify(transactionRepository).existsByUserId(1L);
         verify(userRepository).delete(user);
     }
 
@@ -81,6 +90,29 @@ class UserServiceTest {
         when(userRepository.findById(99L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> userService.deleteUser(99L));
+
+        verify(userRepository, never()).delete(any(User.class));
+    }
+
+    @Test
+    void deleteUserShouldRejectUserWithCategories() {
+        User user = new User(1L, "Thiago");
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(categoryRepository.existsByUserId(1L)).thenReturn(true);
+
+        assertThrows(ResourceInUseException.class, () -> userService.deleteUser(1L));
+
+        verify(transactionRepository, never()).existsByUserId(1L);
+        verify(userRepository, never()).delete(any(User.class));
+    }
+
+    @Test
+    void deleteUserShouldRejectUserWithTransactions() {
+        User user = new User(1L, "Thiago");
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(transactionRepository.existsByUserId(1L)).thenReturn(true);
+
+        assertThrows(ResourceInUseException.class, () -> userService.deleteUser(1L));
 
         verify(userRepository, never()).delete(any(User.class));
     }

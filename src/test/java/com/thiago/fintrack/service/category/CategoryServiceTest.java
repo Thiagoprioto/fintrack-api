@@ -6,7 +6,9 @@ import com.thiago.fintrack.entity.Category;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.exception.AlreadyExistsException;
 import com.thiago.fintrack.exception.NotFoundException;
+import com.thiago.fintrack.exception.ResourceInUseException;
 import com.thiago.fintrack.repository.CategoryRepository;
+import com.thiago.fintrack.repository.TransactionRepository;
 import com.thiago.fintrack.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,6 +35,8 @@ class CategoryServiceTest {
     private CategoryRepository categoryRepository;
     @Mock
     private UserRepository userRepository;
+    @Mock
+    private TransactionRepository transactionRepository;
 
     @InjectMocks
     private CategoryService categoryService;
@@ -102,7 +106,20 @@ class CategoryServiceTest {
 
         categoryService.delete(1L, 10L);
 
+        verify(transactionRepository).existsByCategory_IdAndUser_Id(10L, 1L);
         verify(categoryRepository).delete(category);
+    }
+
+    @Test
+    void deleteShouldRejectCategoryWithTransactions() {
+        User user = new User(1L, "Test");
+        Category category = new Category(10L, "Alimentação", user);
+        when(categoryRepository.findByIdAndUserId(10L, 1L)).thenReturn(Optional.of(category));
+        when(transactionRepository.existsByCategory_IdAndUser_Id(10L, 1L)).thenReturn(true);
+
+        assertThrows(ResourceInUseException.class, () -> categoryService.delete(1L, 10L));
+
+        verify(categoryRepository, never()).delete(category);
     }
 
     @Test

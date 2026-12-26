@@ -22,7 +22,7 @@ public class TransactionController {
 
     private final TransactionService transactionService;
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<TransactionResponse> create(@AuthenticationPrincipal AuthPrincipal principal,
                                                       @RequestBody @Valid TransactionRequest request) {
         TransactionResponse created = transactionService.create(principal.userId(), request);

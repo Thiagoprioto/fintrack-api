@@ -9,6 +9,8 @@ import java.util.Optional;
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     List<Category> findByUserId(Long userId);
 
+    boolean existsByUserId(Long userId);
+
     boolean existsByUserIdAndName(Long userId, String name);
 
     Optional<Category> findByIdAndUserId(Long categoryId, Long userId);

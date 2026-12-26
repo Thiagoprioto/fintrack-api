@@ -6,11 +6,13 @@ import com.thiago.fintrack.entity.Category;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.exception.AlreadyExistsException;
 import com.thiago.fintrack.exception.NotFoundException;
+import com.thiago.fintrack.exception.ResourceInUseException;
 import com.thiago.fintrack.repository.CategoryRepository;
+import com.thiago.fintrack.repository.TransactionRepository;
 import com.thiago.fintrack.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -18,9 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CategoryService {
     private final CategoryRepository categoryRepository;
-
     private final UserRepository userRepository;
-
+    private final TransactionRepository transactionRepository;
 
     @Transactional
     public CategoryResponse create(Long userId, CategoryRequest request) {
@@ -66,6 +67,12 @@ public class CategoryService {
     public void delete(Long userId, Long categoryId){
         Category category = categoryRepository.findByIdAndUserId(categoryId, userId)
                 .orElseThrow(() -> new NotFoundException("Categoria não encontrada"));
+
+        if (transactionRepository.existsByCategory_IdAndUser_Id(categoryId, userId)) {
+            throw new ResourceInUseException(
+                    "Não é possível excluir uma categoria que possui transações vinculadas");
+        }
+
         categoryRepository.delete(category);
     }
 

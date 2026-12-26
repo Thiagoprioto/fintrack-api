@@ -4,6 +4,9 @@ import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
 import com.thiago.fintrack.dto.response.user.UserResponse;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.exception.NotFoundException;
+import com.thiago.fintrack.exception.ResourceInUseException;
+import com.thiago.fintrack.repository.CategoryRepository;
+import com.thiago.fintrack.repository.TransactionRepository;
 import com.thiago.fintrack.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,6 +16,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
+    private final TransactionRepository transactionRepository;
 
     @Transactional(readOnly = true)
     public UserResponse getUserById(Long userId) {
@@ -25,7 +30,7 @@ public class UserService {
     @Transactional
     public UserResponse updateUser(Long userId, UpdateUserRequest userRequest){
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new NotFoundException("Usuario não encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
 
         user.setName(userRequest.name());
 
@@ -35,7 +40,13 @@ public class UserService {
     @Transactional
     public void deleteUser(Long userId){
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new NotFoundException("Usuario não encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
+
+        if (categoryRepository.existsByUserId(userId)
+                || transactionRepository.existsByUserId(userId)) {
+            throw new ResourceInUseException(
+                    "Não é possível excluir o usuário enquanto houver categorias ou transações vinculadas");
+        }
 
         userRepository.delete(user);
     }

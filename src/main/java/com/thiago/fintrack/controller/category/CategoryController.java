@@ -14,26 +14,26 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/category")
+@RequestMapping("/categories")
 @RequiredArgsConstructor
 public class CategoryController {
 
     private final CategoryService categoryService;
 
-    @GetMapping("/home")
+    @GetMapping
     public ResponseEntity<List<CategoryResponse>> listAllCategory(@AuthenticationPrincipal AuthPrincipal principal){
         List<CategoryResponse> category = categoryService.findAll(principal.userId());
         return ResponseEntity.ok(category);
     }
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<CategoryResponse> createCategory(@AuthenticationPrincipal AuthPrincipal principal,
                                                            @RequestBody @Valid CategoryRequest request){
         CategoryResponse created = categoryService.create(principal.userId(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @PutMapping("/categories/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<CategoryResponse> updateCategory(@AuthenticationPrincipal AuthPrincipal principal,
                                                            @PathVariable("id") Long categoryId,
                                                            @RequestBody @Valid CategoryRequest request){
@@ -41,7 +41,7 @@ public class CategoryController {
         return ResponseEntity.ok(update);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCategory(@AuthenticationPrincipal AuthPrincipal principal,
                                                @PathVariable("id") Long categoryId){
         categoryService.delete(principal.userId(), categoryId);

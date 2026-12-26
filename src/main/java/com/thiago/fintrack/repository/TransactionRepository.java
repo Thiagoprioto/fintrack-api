@@ -17,6 +17,10 @@ import java.util.Optional;
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     List<Transaction> findByUserId(Long userId);
 
+    boolean existsByUserId(Long userId);
+
+    boolean existsByCategory_IdAndUser_Id(Long categoryId, Long userId);
+
     Optional<Transaction> findByIdAndUserId(Long categoryId, Long userId);
 
     List<Transaction> findByUserIdAndDateBetween(Long userId, LocalDate start, LocalDate end);

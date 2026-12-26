@@ -12,26 +12,26 @@ import org.springframework.web.bind.annotation.*;
 
 
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/users/me")
 @RequiredArgsConstructor
 public class UserController {
 
     private final UserService userService;
 
-    @GetMapping("/get")
+    @GetMapping
     public ResponseEntity<UserResponse> getUser(@AuthenticationPrincipal AuthPrincipal principal) {
         UserResponse user = userService.getUserById(principal.userId());
         return ResponseEntity.ok(user);
     }
 
-    @PutMapping("/update")
+    @PutMapping
     public ResponseEntity<UserResponse> updateUser(@AuthenticationPrincipal AuthPrincipal principal,
                                                    @RequestBody @Valid UpdateUserRequest userRequest){
         UserResponse updated = userService.updateUser(principal.userId(), userRequest);
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("/delete")
+    @DeleteMapping
     public ResponseEntity<Void> deleteUser(@AuthenticationPrincipal AuthPrincipal principal){
         userService.deleteUser(principal.userId());
         return ResponseEntity.noContent().build();

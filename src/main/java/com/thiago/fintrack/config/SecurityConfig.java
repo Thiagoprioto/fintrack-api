@@ -1,12 +1,16 @@
 package com.thiago.fintrack.config;
 
+import com.thiago.fintrack.dto.exception.ErrorResponse;
 import com.thiago.fintrack.security.JwtAuthenticationFilter;
 import jakarta.servlet.DispatcherType;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -29,12 +33,19 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             TokenConfig tokenConfig,
-            UserDetailsService userDetailsService) throws Exception {
+            UserDetailsService userDetailsService,
+            ObjectMapper objectMapper) throws Exception {
         JwtAuthenticationFilter jwtAuthenticationFilter =
-                new JwtAuthenticationFilter(tokenConfig, userDetailsService);
+                new JwtAuthenticationFilter(tokenConfig, userDetailsService, objectMapper);
         return http.csrf(csfr -> csfr.disable()) // Desabilita a proteção CSRF (Cross-Site Request Forgery)
                 .cors(cors -> cors.configure(http))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Configura a política de criação de sessão como stateless (sem estado);
+                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint((request, response, exception) -> {
+                    response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                    objectMapper.writeValue(response.getOutputStream(),
+                            new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), "Autenticação necessária ou token inválido"));
+                }))
                 .authorizeHttpRequests(authorize -> authorize
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()

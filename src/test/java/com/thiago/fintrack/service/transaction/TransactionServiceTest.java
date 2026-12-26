@@ -6,6 +6,7 @@ import com.thiago.fintrack.entity.Category;
 import com.thiago.fintrack.entity.Transaction;
 import com.thiago.fintrack.entity.User;
 import com.thiago.fintrack.enums.TransactionType;
+import com.thiago.fintrack.exception.InvalidDateException;
 import com.thiago.fintrack.exception.NotFoundException;
 import com.thiago.fintrack.repository.CategoryRepository;
 import com.thiago.fintrack.repository.TransactionRepository;
@@ -115,6 +116,26 @@ class TransactionServiceTest {
         verify(transactionRepository).findByUserId(1L);
         verify(transactionRepository, never()).findByUserIdAndDateBetween(
                 any(), any(), any());
+    }
+
+    @Test
+    void findAllShouldRejectIncompleteDateRange() {
+        LocalDate start = LocalDate.of(2026, 12, 1);
+
+        assertThrows(InvalidDateException.class, () -> transactionService.findAll(1L, start, null));
+        assertThrows(InvalidDateException.class, () -> transactionService.findAll(1L, null, start));
+
+        verifyNoInteractions(transactionRepository);
+    }
+
+    @Test
+    void findAllShouldRejectReversedDateRange() {
+        LocalDate start = LocalDate.of(2026, 12, 31);
+        LocalDate end = LocalDate.of(2026, 12, 1);
+
+        assertThrows(InvalidDateException.class, () -> transactionService.findAll(1L, start, end));
+
+        verifyNoInteractions(transactionRepository);
     }
 
     @Test

@@ -4,6 +4,7 @@ import com.thiago.fintrack.dto.response.transaction.TransactionResponse;
 import com.thiago.fintrack.entity.Category;
 import com.thiago.fintrack.entity.Transaction;
 import com.thiago.fintrack.entity.User;
+import com.thiago.fintrack.exception.InvalidDateException;
 import com.thiago.fintrack.exception.NotFoundException;
 import com.thiago.fintrack.repository.CategoryRepository;
 import com.thiago.fintrack.repository.TransactionRepository;
@@ -38,6 +39,13 @@ public class TransactionService {
 
     @Transactional(readOnly = true)
     public List<TransactionResponse> findAll(Long userId, LocalDate start, LocalDate end) {
+        if ((start == null) != (end == null)) {
+            throw new InvalidDateException("As datas inicial e final devem ser informadas juntas");
+        }
+        if (start != null && start.isAfter(end)) {
+            throw new InvalidDateException("A data inicial não pode ser depois da data final");
+        }
+
         List<Transaction> transactions = (start != null && end != null)
                 ? transactionRepository.findByUserIdAndDateBetween(userId, start, end)
                 : transactionRepository.findByUserId(userId);

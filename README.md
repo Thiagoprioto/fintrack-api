@@ -44,6 +44,13 @@ Authorization: Bearer <token>
 
 O segredo JWT é configurado por `JWT_SECRET` e precisa ter pelo menos 32 bytes para HS256. Use um valor aleatório próprio fora do ambiente local/CI.
 
+## Documentação Swagger
+
+Com a aplicação em execução, acesse:
+
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Especificação OpenAPI: `http://localhost:8080/v3/api-docs`
+
 ## Rotas
 
 | Método | Rota | Descrição |

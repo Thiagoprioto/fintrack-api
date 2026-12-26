@@ -4,6 +4,7 @@ import com.thiago.fintrack.dto.request.user.UpdateUserRequest;
 import com.thiago.fintrack.dto.response.user.UserResponse;
 import com.thiago.fintrack.security.AuthPrincipal;
 import com.thiago.fintrack.service.user.UserService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/users/me")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class UserController {
 
     private final UserService userService;

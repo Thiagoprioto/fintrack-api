@@ -4,6 +4,7 @@ import com.thiago.fintrack.dto.request.category.CategoryRequest;
 import com.thiago.fintrack.dto.response.category.CategoryResponse;
 import com.thiago.fintrack.security.AuthPrincipal;
 import com.thiago.fintrack.service.category.CategoryService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/categories")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class CategoryController {
 
     private final CategoryService categoryService;

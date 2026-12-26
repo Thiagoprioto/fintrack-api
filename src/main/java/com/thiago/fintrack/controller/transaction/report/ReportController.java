@@ -5,6 +5,7 @@ import com.thiago.fintrack.dto.response.transaction.report.ReportTotalResponse;
 import com.thiago.fintrack.enums.TransactionType;
 import com.thiago.fintrack.security.AuthPrincipal;
 import com.thiago.fintrack.service.transaction.ReportService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/reports")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class ReportController {
 
     private final ReportService reportService;

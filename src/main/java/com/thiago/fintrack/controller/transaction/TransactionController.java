@@ -4,6 +4,7 @@ import com.thiago.fintrack.dto.request.transaction.TransactionRequest;
 import com.thiago.fintrack.dto.response.transaction.TransactionResponse;
 import com.thiago.fintrack.security.AuthPrincipal;
 import com.thiago.fintrack.service.transaction.TransactionService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -18,6 +19,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/transactions")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class TransactionController {
 
     private final TransactionService transactionService;
